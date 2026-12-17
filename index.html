@@ -11,7 +11,6 @@
   --card: #241629;
   --border: #4c2b4c;
   --text: #fffaf2;
-  --sub: #e0d8e5;
   --accent: #ffe6ad;
   --accent-strong: #fff7eb;
   --highlight: #ffe082;
@@ -40,7 +39,6 @@ body {
 
 .header { text-align: center; margin-bottom: 16px; }
 .header h1 { font-size: 22px; letter-spacing: 1px; color: var(--accent-strong); }
-.header p { color: var(--sub); font-size: 12px; }
 
 .section-title {
   font-size: 15px;
@@ -93,29 +91,86 @@ body {
   display: block;
 }
 
-/* 其他：紧凑 */
-.other-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-}
-.other-btn {
-  background: #1e1325;
-  border: 1px solid var(--border);
-  color: var(--accent-strong);
-  text-align: center;
-  padding: 8px 4px;
-  border-radius: 5px;
-  text-decoration: none;
-  font-size: 12px;
+.course-section {
   display: block;
+  text-decoration: none;
 }
 
-.main-btn:hover, .sub-btn:hover, .other-btn:hover {
+.course-poster {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.course-title {
+  width: fit-content;
+  max-width: 100%;
+  font-size: 20px;
+  line-height: 1.5;
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 0 8px rgba(255, 210, 153, 0.28);
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (background-clip: text) {
+    .course-title {
+      background: linear-gradient(110deg, var(--highlight) 40%, #fff 50%, var(--highlight) 60%) 100% 0 / 250% 100%;
+      background-clip: text;
+      color: transparent;
+      animation: title-shine 5.4s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes title-shine {
+  0% { background-position: 100% 0; }
+  40%, 100% { background-position: 0 0; }
+}
+
+.course-poster-frame.bling {
+  display: block;
+  width: 75%;
+  margin-inline: auto;
+  border: 1px solid var(--border-accent);
+  border-radius: 8px;
+  background: #08070a;
+  box-shadow: 0 3px 16px rgba(217, 63, 139, 0.16);
+  animation: none;
+}
+
+.course-poster-frame.bling::before {
+  z-index: 1;
+  background: linear-gradient(112deg, transparent 36%, rgba(255, 245, 252, 0.32) 50%, transparent 64%);
+  animation-duration: 5.4s;
+  animation-delay: 0.9s;
+}
+
+.course-poster-frame.bling::after {
+  top: 10px;
+  right: 12px;
+  width: 12px;
+  height: 12px;
+  animation-duration: 5.4s;
+  animation-delay: 0.9s;
+}
+
+.header .main-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: min(260px, 100%);
+  margin: 10px auto 0;
+  font-size: 18px;
+}
+
+.main-btn:hover, .sub-btn:hover {
   background: var(--soft);
   border-color: var(--border-accent);
 }
-.main-btn:focus-visible, .sub-btn:focus-visible, .other-btn:focus-visible {
+.main-btn:focus-visible, .sub-btn:focus-visible, .course-section:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -177,7 +232,6 @@ body {
 @media (min-width: 768px) {
   .main-grid { grid-template-columns: repeat(2, 1fr); }
   .sub-grid { grid-template-columns: repeat(4, 1fr); }
-  .other-grid { grid-template-columns: repeat(5, 1fr); }
   .container { padding: 20px; }
 }
 </style>
@@ -188,7 +242,7 @@ body {
 
   <div class="header">
     <h1>精选导航</h1>
-    <p>优质资源推荐</p>
+    <div id="header-links"></div>
   </div>
 
   <div class="section-title">主推</div>
@@ -197,8 +251,15 @@ body {
   <div class="section-title">次推</div>
   <div class="sub-grid" id="sub"></div>
 
-  <div class="section-title">其他推荐</div>
-  <div class="other-grid" id="other"></div>
+  <a class="course-section" href="https://zgd.app/?ref=1560" target="_blank" rel="noopener">
+    <div class="section-title course-title">告别技巧盲区，突破持久力瓶颈，掌握亲密关系核心技巧，让每一次亲密都更有质量！</div>
+    <picture class="course-poster-frame bling">
+      <source type="image/avif" srcset="imgs/poster_1v1-576.avif 576w, imgs/poster_1v1-868.avif 868w"
+              sizes="(min-width: 1200px) 868px, (min-width: 768px) calc(75vw - 32px), calc(75vw - 20px)">
+      <img class="course-poster" src="imgs/poster_1v1-868.webp" width="868" height="488" decoding="async"
+           alt="视频课程 1对1私教：童帝的秘诀、金手指加藤鹰、最强男人清水健">
+    </picture>
+  </a>
 </div>
 
 <script>
@@ -216,25 +277,37 @@ const products = [
   { tier: 2, name: "91大神", url: "https://3f5rw.com" },
   { tier: 2, name: "成人快手", url: "https://5kx8c.com" },
 
-  // 其他（5个）
-  { tier: 3, name: "电报资源", url: "https://t.me/jsjs?start=ref7403B467" },
+  // 标题下方的入口
+  { tier: 3, name: "精品电报资源搜索", url: "https://t.me/kuaijiesousuokuai" },
 ];
 
 function render() {
   const main = document.getElementById("main");
   const sub = document.getElementById("sub");
-  const other = document.getElementById("other");
+  const headerLinks = document.getElementById("header-links");
+  const markup = { main: [], sub: [], header: [] };
 
   products.forEach(p => {
     if (p.tier === 1) {
       const cls = p.highlight ? "main-btn highlight" : "main-btn bling";
-      main.innerHTML += `<a class="${cls}" href="${p.url}" target="_blank">${p.name}</a>`;
+      markup.main.push(`<a class="${cls}" href="${p.url}" target="_blank">${p.name}</a>`);
     } else if (p.tier === 2) {
-      sub.innerHTML += `<a class="sub-btn bling" href="${p.url}" target="_blank">${p.name}</a>`;
-    } else {
-      other.innerHTML += `<a class="other-btn bling" href="${p.url}" target="_blank">${p.name}</a>`;
+      markup.sub.push(`<a class="sub-btn bling" href="${p.url}" target="_blank">${p.name}</a>`);
+    } else if (p.tier === 3) {
+      markup.header.push(`
+        <a class="main-btn highlight bling" href="${p.url}" target="_blank">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="12" fill="#29a9eb"/>
+            <path fill="white" d="M5.1 11.6 16.9 6.7c1.1-.45 1.6-.12 1.44.94l-1.55 9.45c-.14.84-.64 1.08-1.36.6l-4.4-3.19c-.56-.4-.54-.75-.08-1.2l4.21-4.01c.22-.22.04-.39-.23-.22l-5.76 3.72c-.46.3-.84.37-1.38.2l-2.66-.84c-.69-.22-.7-.58-.03-.85Z"/>
+          </svg>
+          <span>${p.name}</span>
+        </a>`);
     }
   });
+
+  main.innerHTML = markup.main.join("");
+  sub.innerHTML = markup.sub.join("");
+  headerLinks.innerHTML = markup.header.join("");
 }
 render();
 </script>
